@@ -1,419 +1,225 @@
+// ============================================================
+// HALAMAN UTAMA — "/"
+// Fail: app/page.tsx
+// ============================================================
+
 import Link from "next/link";
-import { projects, type Status } from "./projects/projects";
 
-const GITHUB = "https://github.com/Afifikram23";
-const LINKEDIN = "https://www.linkedin.com/in/afif-ikram-a153b527a";
-const SITE_REPO = "https://github.com/Afifikram23/portfolio";
+import CrtTyper from "./components/CrtTyper";
+import { site } from "./site";
+import { skills } from "./skills/skills";
+import { projects } from "./projects/projects";
 
-function stageClass(status: Status) {
-  if (status === "IN PROGRESS") return "stage-status is-active";
-  if (status === "DONE") return "stage-status is-done";
-  return "stage-status";
-}
+export default function HomePage() {
+  // Empat kemahiran pertama sahaja untuk pratonton di halaman utama.
+  const preview = skills.slice(0, 4);
 
-export default function Home() {
+  // Cari projek yang sedang berjalan (kalau ada).
+  const active = projects.find((item) => item.status === "IN PROGRESS");
+  const done = projects.filter((item) => item.status === "DONE").length;
+
   return (
-    <div className="site">
-      <header className="navbar">
-        <div className="nav-inner">
-          <a className="brand" href="#top">
-            <span className="brand-icon">◉</span>
-            <span className="brand-text">
-              AFIF
-              <br />
-              LABS
-            </span>
-          </a>
+    <>
+      {/* ---------- HERO ---------- */}
+      <section className="hero">
+        <div className="hero-copy">
+          <p className="hero-kicker">CLOUD / DEVOPS IN TRAINING</p>
 
-          <nav className="nav-links">
-            <a className="is-active" href="#top">HOME</a>
-            <a href="#roadmap">ROADMAP</a>
-            <a href="#skills">SKILLS</a>
-            <a href="#projects">PROJECTS</a>
-            <a href="#contact">CONTACT</a>
-          </nav>
+          <h1 className="hero-title">
+            Hey, I&apos;m Afif<span className="dot">.</span>
+          </h1>
 
-          <a className="nav-enter" href="#contact">ENTER</a>
-        </div>
-      </header>
+          <p className="hero-lead">{site.intro}</p>
 
-      <main className="page" id="top">
-        <section className="hero">
-          <div className="hero-inner">
-            <div className="hero-copy">
-              <h1 className="hero-title">
-                <span className="t-orange">AFIF</span>{" "}
-                <span className="t-teal">LABS</span>
-              </h1>
-
-              <p className="hero-tagline">
-                FROM BARE METAL TO THE CLOUD.
-                <br />
-                ONE PROJECT AT A TIME.
-              </p>
-
-              <div className="hero-buttons">
-                <a className="btn btn-teal" href="#roadmap">
-                  ▶ VIEW ROADMAP
-                </a>
-                <a className="btn btn-ghost" href="#projects">
-                  SEE PROJECTS
-                </a>
-              </div>
-
-              <div className="hero-note">
-                <span className="hero-note-icon">◍</span>
-                <span>
-                  BUILDING TOWARDS
-                  <br />
-                  CLOUD &amp; DEVOPS ENGINEERING.
-                </span>
-              </div>
-            </div>
-
-            <div className="hero-art">
-              <div className="burst" aria-hidden="true" />
-
-              <span className="sparkle sparkle-1">✦</span>
-              <span className="sparkle sparkle-2">✦</span>
-              <span className="sparkle sparkle-3">✦</span>
-
-              <div className="crt">
-                <div className="crt-body">
-                  <div className="crt-screen">
-                    <div className="crt-window">
-                      <span className="crt-folder" />
-                      <span className="crt-filename">deploy.sh</span>
-                    </div>
-                    <span className="crt-cursor">➤</span>
-                  </div>
-
-                  <div className="crt-controls">
-                    <span className="crt-vent" />
-                    <span className="crt-knob" />
-                    <span className="crt-knob knob-teal" />
-                  </div>
-                </div>
-
-                <div className="crt-tower">
-                  <span className="crt-slot" />
-                  <span className="crt-led" />
-                </div>
-
-                <div className="crt-keyboard" />
-              </div>
-
-              <p className="res-badge">
-                BEST RUN ON
-                <strong>LINUX</strong>
-                KERNEL 6.x
-              </p>
-            </div>
-
-            <aside className="rail">
-              <a href="#top"><span>⌂</span>HOME</a>
-              <a href="#roadmap"><span>◎</span>ROADMAP</a>
-              <a href="#projects"><span>◈</span>PROJECTS</a>
-              <a href="#contact"><span>✉</span>CONTACT</a>
-            </aside>
-          </div>
-        </section>
-
-        <section className="hello-strip">
-          <div className="hello-left">
-            <span className="hello-face">☺</span>
-            <span className="hello-word">HELLO!</span>
-          </div>
-
-          <p className="hello-text">
-            I am learning cloud and DevOps engineering by building real
-            infrastructure, one project at a time.
+          <p className="hero-note">
+            Computer engineering student. I learn by building things that
+            actually run — servers, containers, pipelines — and I write down
+            every step here.
           </p>
 
-          <ul className="hello-badges">
-            <li>
-              <span className="badge-icon i-teal">{">_"}</span>
-              <span>LINUX<br />SERVERS</span>
-            </li>
-            <li>
-              <span className="badge-icon i-blue">◱</span>
-              <span>DOCKER<br />CONTAINERS</span>
-            </li>
-            <li>
-              <span className="badge-icon i-purple">⚙</span>
-              <span>CI/CD<br />PIPELINES</span>
-            </li>
-            <li>
-              <span className="badge-icon i-yellow">☁</span>
-              <span>AWS +<br />TERRAFORM</span>
-            </li>
-          </ul>
-        </section>
-
-        <section className="about" id="roadmap">
-          <p className="section-label">01 / MY ROADMAP</p>
-
-          <h2>
-            FROM ZERO TO
-            <br />
-            CLOUD ENGINEER.
-          </h2>
-
-          <div className="about-grid">
-            <div className="about-copy">
-              <p className="about-text">
-                I am Afif, based in Malaysia, working towards becoming a cloud
-                and DevOps engineer. Rather than collecting certificates, I am
-                learning by building each layer of a real system myself.
-              </p>
-
-              <p className="about-text">
-                The plan is a set of five projects. Each one adds a skill I will
-                need on the job: Linux servers, containers, automated pipelines,
-                infrastructure as code, and finally a full platform that ties it
-                all together.
-              </p>
-
-              <p className="about-text">
-                Every phase gets its own page here, with what I set out to
-                build, the tools I used, and a link to the code. Click any stage
-                to open it.
-              </p>
-
-              <a className="btn btn-teal" href="#contact">
-                GET IN TOUCH
-              </a>
-            </div>
-
-            <div className="roadmap-panel">
-              <div className="window-bar bar-purple">
-                <span>ROADMAP.TXT</span>
-                <i className="win-box" />
-              </div>
-
-              <ol className="roadmap">
-                {projects.map((project, i) => (
-                  <li key={project.slug}>
-                    <Link className="stage" href={`/projects/${project.slug}`}>
-                      <span className="stage-num">{i + 1}</span>
-
-                      <span className="stage-body">
-                        <span className="stage-top">
-                          <span className="stage-phase">{project.phase}</span>
-                          <span className={stageClass(project.status)}>
-                            {project.status}
-                          </span>
-                        </span>
-
-                        <strong className="stage-title">{project.title}</strong>
-                      </span>
-
-                      <span className="stage-go">▸</span>
-                    </Link>
-
-                    {i < projects.length - 1 && (
-                      <span className="road-note">↓ UPDATE PORTFOLIO ↓</span>
-                    )}
-                  </li>
-                ))}
-              </ol>
-            </div>
-          </div>
-        </section>
-
-        <section className="services" id="skills">
-          <p className="section-label">02 / WHAT I AM LEARNING</p>
-          <h2>FOUR PILLARS I AM BUILDING</h2>
-
-          <div className="card-grid">
-            <article className="win-card">
-              <div className="win-bar">
-                <span>LINUX</span>
-                <i className="win-box" />
-              </div>
-              <div className="win-body">
-                <div className="win-icon icon-orange">{">_"}</div>
-                <p>
-                  Servers, permissions, networking and shell scripting from the
-                  command line up.
-                </p>
-              </div>
-            </article>
-
-            <article className="win-card">
-              <div className="win-bar">
-                <span>CONTAINERS</span>
-                <i className="win-box" />
-              </div>
-              <div className="win-body">
-                <div className="win-icon icon-teal">◱</div>
-                <p>
-                  Packaging applications with Docker so they run the same
-                  everywhere.
-                </p>
-              </div>
-            </article>
-
-            <article className="win-card">
-              <div className="win-bar">
-                <span>AUTOMATE</span>
-                <i className="win-box" />
-              </div>
-              <div className="win-body">
-                <div className="win-icon icon-yellow">⚙</div>
-                <p>
-                  CI/CD pipelines that build, test and deploy without manual
-                  steps.
-                </p>
-              </div>
-            </article>
-
-            <article className="win-card">
-              <div className="win-bar">
-                <span>CLOUD</span>
-                <i className="win-box" />
-              </div>
-              <div className="win-body">
-                <div className="win-icon icon-red">☁</div>
-                <p>
-                  AWS infrastructure defined in Terraform, versioned and
-                  reproducible.
-                </p>
-              </div>
-            </article>
-          </div>
-        </section>
-
-        <section className="work" id="projects">
-          <p className="section-label">03 / PROJECTS</p>
-          <h2>PROJECT LOG</h2>
-
-          <div className="work-grid">
-            <div className="window">
-              <div className="window-bar">
-                <span>ALL PROJECTS</span>
-                <span className="window-btns">
-                  <i />
-                  <i />
-                  <i />
-                </span>
-              </div>
-
-              <div className="window-body">
-                {projects.map((project, i) => (
-                  <Link
-                    className="project"
-                    key={project.slug}
-                    href={`/projects/${project.slug}`}
-                  >
-                    <span className={`project-art art-${(i % 3) + 1}`}>
-                      {project.phase}
-                    </span>
-                    <h3>{project.title}</h3>
-                    <p>{project.status}</p>
-                  </Link>
-                ))}
-              </div>
-            </div>
-
-            <aside className="links-panel">
-              <div className="window-bar bar-purple">
-                <span>COOL LINKS</span>
-                <i className="win-box" />
-              </div>
-
-              <div className="links-body">
-                <ul>
-                  <li>
-                    <a href={GITHUB} target="_blank" rel="noopener noreferrer">
-                      ▸ GITHUB
-                    </a>
-                  </li>
-
-                  <li>
-                    <a href={LINKEDIN} target="_blank" rel="noopener noreferrer">
-                      ▸ LINKEDIN
-                    </a>
-                  </li>
-
-                  <li>
-                    <a href={SITE_REPO} target="_blank" rel="noopener noreferrer">
-                      ▸ CODE FOR THIS SITE
-                    </a>
-                  </li>
-
-                  <li><a href="#roadmap">▸ ROADMAP</a></li>
-                  <li><a href="#skills">▸ SKILLS</a></li>
-                </ul>
-
-                <a className="btn btn-orange btn-full" href="#contact">
-                  VIEW CONTACT
-                </a>
-              </div>
-            </aside>
-          </div>
-        </section>
-      </main>
-
-      <footer className="footer" id="contact">
-        <div className="footer-inner">
-          <div className="footer-grid">
-            <div className="foot-panel">
-              <h4>
-                LET&apos;S BUILD
-                <br />
-                SOMETHING SOLID
-              </h4>
-
-              <p>
-                Looking for an internship or junior role in cloud and DevOps.
-              </p>
-
-              <p>EMAIL: afifikramm@gmail.com</p>
-            </div>
-
-            <div className="foot-panel">
-              <h4>FIND ME ON</h4>
-
-              <ul className="foot-links">
-                <li>
-                  <a href={GITHUB} target="_blank" rel="noopener noreferrer">
-                    ▸ GITHUB
-                  </a>
-                </li>
-
-                <li>
-                  <a href={LINKEDIN} target="_blank" rel="noopener noreferrer">
-                    ▸ LINKEDIN
-                  </a>
-                </li>
-              </ul>
-            </div>
-
-            <div className="foot-panel">
-              <h4>CURRENT STATUS</h4>
-
-              <p>
-                Project #1 in progress: building a Linux server lab from
-                scratch.
-              </p>
-
-              <a className="btn btn-orange btn-full" href="#roadmap">
-                VIEW ROADMAP
-              </a>
-            </div>
-          </div>
-
-          <div className="footer-bottom">
-            <span>© 1998–2026 AFIF LABS</span>
-            <span>ALL RIGHTS RESERVED</span>
+          <div className="btn-row">
+            <Link className="btn btn-primary" href="/projects">
+              ▶ VIEW MY ROADMAP
+            </Link>
+            <Link className="btn btn-ghost" href="/projects">
+              VIEW PROJECTS
+            </Link>
           </div>
         </div>
-      </footer>
 
-      <a className="to-top" href="#top" aria-label="Back to top">
-        ▲
-      </a>
-    </div>
+        {/* ---------- ILUSTRASI CRT (semuanya CSS) ---------- */}
+        <div className="hero-art">
+          <div className="starburst" aria-hidden="true" />
+
+          <div className="crt-wrap">
+            <div className="crt" aria-hidden="true">
+              <div className="crt-screen">
+                <div className="crt-lines" />
+                {/* Teks terminal ditaip sendiri — lihat
+                    app/components/CrtTyper.tsx untuk ubah ayatnya. */}
+                <CrtTyper />
+              </div>
+
+              <div className="crt-knobs">
+                <span className="crt-knob" />
+                <span className="crt-knob is-yellow" />
+                <span className="crt-brand">AFIF LABS</span>
+              </div>
+            </div>
+
+            <div className="crt-stand" aria-hidden="true" />
+            <div className="crt-base" aria-hidden="true" />
+
+            <div className="rig" aria-hidden="true">
+              <div className="tower">
+                <div className="tower-vent" />
+                <div className="tower-slot" />
+                <div className="tower-btn" />
+              </div>
+
+              <div className="keyboard">
+                <div className="key-row" />
+                <div className="key-row" />
+                <div className="key-row" />
+              </div>
+            </div>
+
+            <p className="res-badge">
+              BEST RUN ON
+              <br />
+              LINUX
+              <br />
+              KERNEL 6.x
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* ---------- RAIL ---------- */}
+      <div className="rail">
+        <span className="rail-item">LINUX</span>
+        <span className="rail-sep">◆</span>
+        <span className="rail-item">CONTAINERS</span>
+        <span className="rail-sep">◆</span>
+        <span className="rail-item">CI/CD</span>
+        <span className="rail-sep">◆</span>
+        <span className="rail-item">AWS</span>
+        <span className="rail-sep">◆</span>
+        <span className="rail-item">TERRAFORM</span>
+        <span className="rail-sep">◆</span>
+        <span className="rail-item">AUTOMATE EVERYTHING</span>
+      </div>
+
+      {/* ---------- PRATONTON KEMAHIRAN ---------- */}
+      <section className="section">
+        <div className="section-head">
+          <p className="eyebrow">WHAT I WORK WITH</p>
+          <h2 className="section-title">SKILLS</h2>
+          <p className="section-sub">
+            The stack I am building, one layer at a time. Nothing here is
+            claimed as mastered — the status is always honest.
+          </p>
+        </div>
+
+        <div className="mini-grid">
+          {preview.map((skill) => (
+            <article className="mini-card" key={skill.name}>
+              <p className="mini-icon" aria-hidden="true">
+                {skill.icon}
+              </p>
+              <h3 className="mini-name">{skill.name}</h3>
+              <p className="mini-desc">{skill.desc}</p>
+              <div className="tag-row">
+                <span className="tag">{skill.level}</span>
+              </div>
+            </article>
+          ))}
+        </div>
+
+        <div className="btn-row">
+          <Link className="btn btn-yellow" href="/skills">
+            SEE ALL SKILLS →
+          </Link>
+        </div>
+      </section>
+
+      {/* ---------- STATUS SEMASA ---------- */}
+      <section className="section">
+        <div className="section-head">
+          <p className="eyebrow">STATUS.LOG</p>
+          <h2 className="section-title">RIGHT NOW</h2>
+        </div>
+
+        <div className="win">
+          <div className="win-bar">
+            <span className="win-dots" aria-hidden="true">
+              <span className="win-dot" />
+              <span className="win-dot is-yellow" />
+              <span className="win-dot is-turq" />
+            </span>
+            <span className="win-title">CURRENT_STATUS.TXT</span>
+          </div>
+
+          <div className="win-body">
+            <div className="now-panel">
+              <div className="now-item">
+                <p className="now-label">LEARNING</p>
+                <p className="now-value">Linux &amp; the terminal</p>
+                <p className="now-text">
+                  Getting comfortable on Ubuntu Server before moving up the
+                  stack.
+                </p>
+              </div>
+
+              <div className="now-item">
+                <p className="now-label">BUILDING</p>
+                <p className="now-value">
+                  {active ? active.title : "Next project loading"}
+                </p>
+                <p className="now-text">
+                  {active
+                    ? active.summary
+                    : "Picking up the next project on the roadmap."}
+                </p>
+              </div>
+
+              <div className="now-item">
+                <p className="now-label">ROADMAP</p>
+                <p className="now-value">
+                  {done} / {projects.length} done
+                </p>
+                <p className="now-text">
+                  Five projects that take me from a bare Linux box to a full
+                  cloud setup.
+                </p>
+              </div>
+            </div>
+
+            <p className="note">
+              This page is updated as I go. If a status looks out of date, the
+              project pages have the details.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* ---------- CONTACT RINGKAS ---------- */}
+      <section className="home-contact">
+        <div>
+          <h2 className="home-contact-title">LET&apos;S TALK.</h2>
+          <p className="home-contact-text">
+            Looking for an internship or junior role in cloud and DevOps. My
+            email is right here — copy it, no forms involved.
+          </p>
+          <p className="home-contact-email">{site.email}</p>
+        </div>
+
+        <div className="btn-row">
+          <Link className="btn btn-yellow" href="/contact">
+            CONTACT PAGE →
+          </Link>
+        </div>
+      </section>
+    </>
   );
 }

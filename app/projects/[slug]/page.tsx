@@ -1,34 +1,45 @@
+// ============================================================
+// HALAMAN BUTIRAN PROJEK — "/projects/<slug>"
+// Fail: app/projects/[slug]/page.tsx
+//
+// Satu fail ini menjana kelima-lima halaman projek secara automatik,
+// berdasarkan data dalam projects.ts.
+// ============================================================
+
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+
 import { projects } from "../projects";
 
 type PageProps = {
   params: Promise<{ slug: string }>;
 };
 
+// Beritahu Next.js semua alamat yang perlu dibina awal-awal.
 export function generateStaticParams() {
   return projects.map((project) => ({ slug: project.slug }));
 }
 
-export async function generateMetadata({
-  params,
-}: PageProps): Promise<Metadata> {
-  const { slug } = await params;
+// Tajuk tab browser untuk setiap projek.
+export async function generateMetadata(
+  props: PageProps
+): Promise<Metadata> {
+  const { slug } = await props.params;
   const project = projects.find((item) => item.slug === slug);
 
   if (!project) {
-    return { title: "Project not found | AFIF LABS" };
+    return { title: "Project not found" };
   }
 
   return {
-    title: `${project.title} | AFIF LABS`,
+    title: project.title,
     description: project.summary,
   };
 }
 
-export default async function ProjectPage({ params }: PageProps) {
-  const { slug } = await params;
+export default async function ProjectPage(props: PageProps) {
+  const { slug } = await props.params;
   const project = projects.find((item) => item.slug === slug);
 
   if (!project) {
@@ -40,7 +51,6 @@ export default async function ProjectPage({ params }: PageProps) {
   const next = index < projects.length - 1 ? projects[index + 1] : null;
 
   let statusClass = "status-pill";
-
   if (project.status === "DONE") {
     statusClass = "status-pill is-done";
   } else if (project.status === "IN PROGRESS") {
@@ -48,116 +58,107 @@ export default async function ProjectPage({ params }: PageProps) {
   }
 
   return (
-    <div className="site">
-      <header className="proj-back">
-        <div className="proj-back-inner">
-          <Link className="back-link" href="/">
-            ◀ BACK TO AFIF LABS
-          </Link>
-
-          <span className="back-slug">/projects/{project.slug}</span>
+    <>
+      <header className="detail-head">
+        <div className="detail-meta">
+          <span className="eyebrow">{project.phase}</span>
+          <span className={statusClass}>{project.status}</span>
         </div>
+
+        <h1 className="detail-title">{project.title}</h1>
+        <p className="detail-summary">{project.summary}</p>
       </header>
 
-      <main className="page proj-page">
-        <section className="proj-head">
-          <p className="section-label">{project.phase}</p>
-
-          <h1 className="proj-title">{project.title}</h1>
-
-          <p className={statusClass}>{project.status}</p>
-
-          <p className="proj-summary">{project.summary}</p>
-
-          {project.repo ? (
-            <a
-              className="btn btn-teal"
-              href={project.repo}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              ▸ VIEW GITHUB REPO
-            </a>
-          ) : (
-            <span className="btn btn-dead">REPO COMING SOON</span>
-          )}
-        </section>
-
-        <section className="proj-grid">
-          <div className="window">
-            <div className="window-bar">
-              <span>WHAT I WILL BUILD</span>
-
-              <span className="window-btns">
-                <i />
-                <i />
-                <i />
-              </span>
-            </div>
-
-            <div className="goal-body">
-              <ul className="goal-list">
-                {project.goals.map((goal) => (
-                  <li key={goal}>{goal}</li>
-                ))}
-              </ul>
-            </div>
+      <div className="detail-grid">
+        {/* ---------- MATLAMAT ---------- */}
+        <div className="win">
+          <div className="win-bar">
+            <span className="win-dots" aria-hidden="true">
+              <span className="win-dot" />
+              <span className="win-dot is-yellow" />
+              <span className="win-dot is-turq" />
+            </span>
+            <span className="win-title">GOALS.TXT</span>
           </div>
 
-          <aside className="links-panel">
-            <div className="window-bar bar-purple">
-              <span>TOOLS USED</span>
-              <i className="win-box" />
+          <div className="win-body">
+            <div className="goal-list">
+              {project.goals.map((goal) => (
+                <p className="goal-item" key={goal}>
+                  <span className="goal-mark" aria-hidden="true" />
+                  {goal}
+                </p>
+              ))}
             </div>
 
-            <div className="stack-body">
-              <ul className="stack-tags">
-                {project.stack.map((tool) => (
-                  <li key={tool}>{tool}</li>
-                ))}
-              </ul>
-            </div>
-          </aside>
-        </section>
-
-        <nav className="proj-nav">
-          {prev ? (
-            <Link className="nav-card" href={`/projects/${prev.slug}`}>
-              <span className="nav-dir">◀ PREVIOUS</span>
-              <strong>{prev.title}</strong>
-            </Link>
-          ) : (
-            <span className="nav-card is-empty">
-              <span className="nav-dir">◀ PREVIOUS</span>
-              <strong>START OF ROADMAP</strong>
-            </span>
-          )}
-
-          {next ? (
-            <Link className="nav-card nav-right" href={`/projects/${next.slug}`}>
-              <span className="nav-dir">NEXT ▶</span>
-              <strong>{next.title}</strong>
-            </Link>
-          ) : (
-            <span className="nav-card nav-right is-empty">
-              <span className="nav-dir">NEXT ▶</span>
-              <strong>END OF ROADMAP</strong>
-            </span>
-          )}
-        </nav>
-      </main>
-
-      <footer className="footer">
-        <div className="footer-inner">
-          <div className="proj-foot">
-            <Link className="btn btn-orange" href="/#roadmap">
-              ◀ BACK TO THE ROADMAP
-            </Link>
-
-            <span>© 1998–2026 AFIF LABS</span>
+            <p className="note">
+              This is the plan for the project. As I work through it, this page
+              gets updated with what actually happened.
+            </p>
           </div>
         </div>
-      </footer>
-    </div>
+
+        {/* ---------- TECH STACK ---------- */}
+        <div className="win">
+          <div className="win-bar">
+            <span className="win-dots" aria-hidden="true">
+              <span className="win-dot" />
+              <span className="win-dot is-yellow" />
+              <span className="win-dot is-turq" />
+            </span>
+            <span className="win-title">STACK.TXT</span>
+          </div>
+
+          <div className="win-body">
+            <div className="stack-list">
+              {project.stack.map((tool) => (
+                <span className="tag" key={tool}>
+                  {tool}
+                </span>
+              ))}
+            </div>
+
+            <p className="foot-label" style={{ marginTop: "22px" }}>
+              REPOSITORY
+            </p>
+
+            {project.repo ? (
+              <p className="contact-link">
+                <a href={project.repo} target="_blank" rel="noopener noreferrer">
+                  VIEW ON GITHUB ↗
+                </a>
+              </p>
+            ) : (
+              <p className="cert-note">
+                Not published yet. The link goes up once the project is running.
+              </p>
+            )}
+          </div>
+        </div>
+      </div>
+
+      {/* ---------- NAVIGASI PROJEK ---------- */}
+      <nav className="detail-nav">
+        {prev ? (
+          <Link className="detail-nav-link" href={`/projects/${prev.slug}`}>
+            ← {prev.title}
+          </Link>
+        ) : (
+          <span className="detail-nav-spacer" />
+        )}
+
+        <Link className="detail-nav-link" href="/projects">
+          ALL PROJECTS
+        </Link>
+
+        {next ? (
+          <Link className="detail-nav-link" href={`/projects/${next.slug}`}>
+            {next.title} →
+          </Link>
+        ) : (
+          <span className="detail-nav-spacer" />
+        )}
+      </nav>
+    </>
   );
 }
