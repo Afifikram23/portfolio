@@ -1,16 +1,6 @@
 // ============================================================
 // LAYOUT AKAR — rangka yang dikongsi semua halaman
 // Fail: app/layout.tsx
-//
-// Navbar dan Footer diletak di sini sekali sahaja, jadi setiap
-// halaman baharu terus dapat kedua-duanya tanpa ulang kod.
-//
-// Background juga dipasang di sini. Ia pilih kesan sendiri ikut
-// halaman semasa — lihat app/components/Background.tsx.
-//
-// Motion pula menghidupkan kandungan: kad naik bila di-scroll,
-// bar kemahiran mengisi, dan pudar masuk bila tukar halaman.
-// Ia cari elemen sendiri, jadi halaman lain tak perlu diubah.
 // ============================================================
 
 import type { Metadata } from "next";
@@ -21,21 +11,92 @@ import Background from "./components/Background";
 import Motion from "./components/Motion";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
-import { site } from "./site";
 
 export const metadata: Metadata = {
-  // Alamat asas untuk gambar perkongsian. Kekalkan localhost buat
-  // masa ini; tukar kepada alamat sebenar bila laman ini disiarkan.
-  metadataBase: new URL("http://localhost:3000"),
+  // Website sebenar
+  metadataBase: new URL("https://afifikram.vercel.app"),
+
+  // Google / Browser title
   title: {
-    default: `${site.name} — ${site.owner}`,
-    template: `%s | ${site.name}`,
+    default: "Afif Ikram | Computer Engineer",
+    template: "%s | Afif Ikram",
   },
+
+  // Google search description
   description:
-    "Portfolio of Afif Ikram, a computer engineering student building towards cloud and DevOps engineering through hands-on projects.",
+    "Afif Ikram is a Computer Engineering student specializing in AI, Cloud Computing, Data Engineering, Software Development, and Embedded Systems.",
+
+  // Google Search Console verification
+  verification: {
+    google: "FLFKgnXX2joFLTu4z5lc51jCJWYJTqVz9j7uoppADWU",
+  },
+
+  // Keywords related to personal brand
+  keywords: [
+    "Afif Ikram",
+    "Afifikram",
+    "Afif Ikram Computer Engineer",
+    "Computer Engineering",
+    "Artificial Intelligence",
+    "AI",
+    "Cloud Computing",
+    "Data Engineering",
+    "Machine Learning",
+    "Software Development",
+    "Embedded Systems",
+    "Portfolio",
+  ],
+
+  // Canonical URL
+  alternates: {
+    canonical: "https://afifikram.vercel.app",
+  },
+
+  // Social media preview
+  openGraph: {
+    title: "Afif Ikram | Computer Engineer",
+    description:
+      "Computer Engineering portfolio of Afif Ikram — AI, Cloud Computing, Data Engineering, Software Development, and Embedded Systems.",
+    url: "https://afifikram.vercel.app",
+    siteName: "Afif Ikram",
+    locale: "en_US",
+    type: "website",
+  },
+
+  // Twitter / X preview
+  twitter: {
+    card: "summary_large_image",
+    title: "Afif Ikram | Computer Engineer",
+    description:
+      "Computer Engineering portfolio of Afif Ikram — AI, Cloud, Data, Software and Embedded Systems.",
+  },
+
+  // Allow search engines to index the website
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
+  },
+
+  // Author information
+  authors: [
+    {
+      name: "Afif Ikram",
+    },
+  ],
 };
 
-export default function RootLayout({ children }: { children: ReactNode }) {
+export default function RootLayout({
+  children,
+}: {
+  children: ReactNode;
+}) {
   return (
     <html lang="en">
       <body>
