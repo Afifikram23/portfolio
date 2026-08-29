@@ -28,8 +28,8 @@ export const metadata: Metadata = {
 
   // Google Search Console verification
   verification: {
-    google: "FLFKgnXX2joFLTu4z5lc51jCJWYJTqVz9j7uoppADWU",
-  },
+  google: "n8u7ArM74SFfWqQ2_elVK8JtW4L7OGOEn_zLNxHjKcI",
+},
 
   // Keywords related to personal brand
   keywords: [
