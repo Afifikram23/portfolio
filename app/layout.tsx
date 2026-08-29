@@ -14,12 +14,12 @@ import Footer from "./components/Footer";
 
 export const metadata: Metadata = {
   // Website sebenar
-  metadataBase: new URL("https://afifikram.vercel.app"),
+  metadataBase: new URL("https://afiflabs.com"),
 
   // Google / Browser title
   title: {
-    default: "Afif Ikram | Computer Engineer",
-    template: "%s | Afif Ikram",
+    default: "Afif Labs | Afif Ikram",
+    template: "%s | Afif Labs",
   },
 
   // Google search description
@@ -33,8 +33,8 @@ export const metadata: Metadata = {
 
   // Keywords related to personal brand
   keywords: [
+    "Afif Labs",
     "Afif Ikram",
-    "Afifikram",
     "Afif Ikram Computer Engineer",
     "Computer Engineering",
     "Artificial Intelligence",
@@ -49,16 +49,16 @@ export const metadata: Metadata = {
 
   // Canonical URL
   alternates: {
-    canonical: "https://afifikram.vercel.app",
+    canonical: "https://afiflabs.com",
   },
 
   // Social media preview
   openGraph: {
-    title: "Afif Ikram | Computer Engineer",
+    title: "Afif Labs | Computer Engineer",
     description:
       "Computer Engineering portfolio of Afif Ikram — AI, Cloud Computing, Data Engineering, Software Development, and Embedded Systems.",
-    url: "https://afifikram.vercel.app",
-    siteName: "Afif Ikram",
+    url: "https://afiflabs.com",
+    siteName: "Afif Labs",
     locale: "en_US",
     type: "website",
   },
@@ -66,7 +66,7 @@ export const metadata: Metadata = {
   // Twitter / X preview
   twitter: {
     card: "summary_large_image",
-    title: "Afif Ikram | Computer Engineer",
+    title: "Afif Labs | Computer Engineer",
     description:
       "Computer Engineering portfolio of Afif Ikram — AI, Cloud, Data, Software and Embedded Systems.",
   },
