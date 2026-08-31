@@ -2,7 +2,18 @@
 // SENARAI KEMAHIRAN — satu sumber untuk /skills dan halaman utama
 // Fail: app/skills/skills.ts
 //
-// Nak tukar status? Tukar nilai "level" sahaja:
+// DUA KUMPULAN:
+//
+//   skills            — kemahiran TERAS Cloud & DevOps. Inilah
+//                       identiti utama tapak ini. Setiap satu ada
+//                       bar kemajuan dan status yang jujur.
+//
+//   supportingSkills  — kemahiran SOKONGAN (web, pangkalan data).
+//                       Sengaja TIADA bar dan TIADA tahap, sebab
+//                       Afif belum tetapkan tahap untuk yang ini
+//                       dan kita tak reka sendiri.
+//
+// Nak tukar status kemahiran teras? Tukar nilai "level" sahaja:
 //   "LEARNING NOW" = sedang belajar sekarang
 //   "BASICS"       = sudah tahu asas
 //   "NEXT UP"      = belum mula, dalam barisan
@@ -18,6 +29,10 @@ export type Skill = {
   topics: string[];
 };
 
+// ------------------------------------------------------------
+// KEMAHIRAN TERAS — CLOUD & DEVOPS
+// Susunan di bawah mengikut turutan pembelajaran.
+// ------------------------------------------------------------
 export const skills: Skill[] = [
   {
     name: "LINUX",
@@ -41,6 +56,13 @@ export const skills: Skill[] = [
     topics: ["Images", "Compose", "Volumes", "Registry"],
   },
   {
+    name: "GIT & GITHUB",
+    icon: "🔀",
+    desc: "Version control for everything I build: branches, commits with a clear history, and hosting my work in the open.",
+    level: "BASICS",
+    topics: ["Branching", "Commits", "Pull requests", "Remotes"],
+  },
+  {
     name: "CI/CD",
     icon: "🔁",
     desc: "Automating the boring part: build, test and ship on every push instead of doing it by hand.",
@@ -61,12 +83,40 @@ export const skills: Skill[] = [
     level: "NEXT UP",
     topics: ["HCL", "State", "Modules", "Plan & apply"],
   },
+];
+
+// ------------------------------------------------------------
+// KEMAHIRAN SOKONGAN
+//
+// Sengaja tiada medan "level". Ini bukan laluan kerjaya Afif —
+// ia alat yang menyokong kerja infrastruktur. Jangan tambah bar
+// kemajuan di sini melainkan Afif sendiri yang tetapkan tahapnya.
+// ------------------------------------------------------------
+export type SupportingSkill = {
+  name: string;
+  icon: string;
+  desc: string;
+  topics: string[];
+};
+
+export const supportingSkills: SupportingSkill[] = [
   {
-    name: "GIT & GITHUB",
-    icon: "🔀",
-    desc: "Version control for everything I build: branches, commits with a clear history, and hosting my work in the open.",
-    level: "BASICS",
-    topics: ["Branching", "Commits", "Pull requests", "Remotes"],
+    name: "WEB DEVELOPMENT",
+    icon: "🖥️",
+    desc: "Enough front-end to build and maintain this site, and to have something real to containerise, deploy and automate later.",
+    topics: ["Next.js", "TypeScript", "React", "Plain CSS"],
+  },
+  {
+    name: "DATABASES",
+    icon: "🗄️",
+    desc: "Coursework foundations in database systems. Useful as the data layer behind an application, not as a career path on its own.",
+    topics: ["SQL", "Schema design", "Relational basics"],
+  },
+  {
+    name: "PROGRAMMING",
+    icon: "⌨️",
+    desc: "Python and C++ from my engineering coursework. Mostly used here for scripting and automation rather than application development.",
+    topics: ["Python", "C++", "Scripting"],
   },
 ];
 

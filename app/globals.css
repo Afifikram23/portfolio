@@ -28,6 +28,10 @@
    17. Butang ke atas
    18. Responsif <= 1000px
    19. Responsif <= 640px
+   20. Background bergerak (satu halaman satu kesan)
+   21. Kemasan & animasi kandungan
+   22. Roadmap, penapis kategori & kemahiran sokongan
+   23. Kesan glitch pada tajuk hero
    ============================================================ */
 
 @import url("https://fonts.googleapis.com/css2?family=Bungee&family=Press+Start+2P&family=Space+Mono:wght@400;700&display=swap");
@@ -1668,6 +1672,7 @@ button {
     height: 40px;
   }
 }
+
 /* ============================================================
    20. BACKGROUND BERGERAK (SATU HALAMAN SATU KESAN)
 
@@ -1877,6 +1882,7 @@ button {
     height: min(78vh, 560px);
   }
 }
+
 /* ============================================================
    21. KEMASAN & ANIMASI KANDUNGAN
 
@@ -2130,6 +2136,596 @@ html {
 
   .status-pill.is-active::before,
   .crt-caret {
+    animation: none;
+  }
+}
+
+/* ============================================================
+   22. ROADMAP, PENAPIS KATEGORI & KEMAHIRAN SOKONGAN
+
+   Seksyen ini menyokong tiga perkara baharu:
+     - halaman /roadmap
+     - tag kategori + butang penapis di /projects
+     - kumpulan "Supporting Skills" di /skills
+     - keadaan kosong di /certificates
+
+   Tiada warna, font atau jarak baharu diperkenalkan. Semuanya
+   guna pemboleh ubah sedia ada dari seksyen 01.
+   ============================================================ */
+
+/* ---- Identiti hero datang dari site.role (huruf campur) ---- */
+
+.hero-kicker {
+  text-transform: uppercase;
+}
+
+/* ---- Navbar kini ada tujuh pautan, jadi rapatkan sedikit ---- */
+
+.nav-links {
+  row-gap: 6px;
+}
+
+@media (max-width: 1180px) {
+  .nav-link {
+    padding: 8px 9px;
+    font-size: 11px;
+    letter-spacing: 0.9px;
+  }
+}
+
+/* ============================================================
+   22a. TAG KATEGORI
+   ============================================================ */
+
+.cat-tag {
+  display: inline-block;
+  padding: 4px 9px;
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 10.5px;
+  letter-spacing: 1px;
+  color: var(--turq);
+  background-color: var(--turq-soft);
+  border: 2px solid var(--turq-edge);
+  white-space: nowrap;
+}
+
+.cat-tag.is-cloud {
+  color: var(--turq);
+  background-color: var(--turq-soft);
+  border-color: var(--turq-edge);
+}
+
+.cat-tag.is-web {
+  color: var(--yellow);
+  background-color: var(--yellow-soft);
+  border-color: var(--yellow-edge);
+}
+
+.cat-tag.is-data {
+  color: var(--pink);
+  background-color: var(--pink-soft);
+  border-color: var(--pink-edge);
+}
+
+/* ============================================================
+   22b. BUTANG PENAPIS DI /projects
+   ============================================================ */
+
+.filter-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 26px;
+}
+
+.filter-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 10px 15px;
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 11.5px;
+  letter-spacing: 1.1px;
+  color: var(--muted);
+  background-color: var(--panel);
+  border: 2px solid var(--edge);
+  cursor: pointer;
+  transition: color 0.13s ease, background-color 0.13s ease,
+    border-color 0.13s ease, transform 0.13s ease;
+}
+
+.filter-btn:hover {
+  color: var(--turq);
+  border-color: var(--turq-edge);
+  transform: translate(-2px, -2px);
+}
+
+.filter-btn.is-on {
+  color: var(--ink);
+  background-color: var(--turq);
+  border-color: var(--turq);
+}
+
+.filter-count {
+  padding: 1px 7px;
+  font-size: 10.5px;
+  color: var(--muted);
+  background-color: var(--bg-deep);
+  border: 1px solid var(--line);
+}
+
+.filter-btn.is-on .filter-count {
+  color: var(--turq);
+  border-color: var(--bg-deep);
+}
+
+/* ---- Kad yang ditapis keluar ---- */
+
+.proj-card.is-hidden {
+  display: none;
+}
+
+/* Bahagian tengah kad projek ialah <span>, jadi ia perlu block. */
+.proj-main {
+  display: block;
+}
+
+/* ---- Kad "COMING SOON": tidak boleh diklik ---- */
+
+.proj-card.is-placeholder {
+  border-style: dashed;
+  border-color: var(--line);
+  cursor: default;
+}
+
+.proj-card.is-placeholder:hover {
+  transform: none;
+  border-color: var(--line);
+  box-shadow: var(--shadow-sm);
+}
+
+.proj-card.is-placeholder .proj-index {
+  color: var(--muted);
+  background-color: var(--panel-2);
+  border-color: var(--line);
+}
+
+.proj-card.is-placeholder .proj-title {
+  color: var(--muted);
+}
+
+/* ============================================================
+   22c. HALAMAN /roadmap
+   ============================================================ */
+
+/* ---- Ringkasan kemajuan di atas ---- */
+
+.rm-summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 20px;
+}
+
+.rm-stat {
+  padding: 16px;
+  background-color: var(--panel-2);
+  border: 2px solid var(--line);
+}
+
+.rm-stat-label {
+  font-family: var(--font-pixel);
+  font-size: 8px;
+  line-height: 1.8;
+  letter-spacing: 1px;
+  color: var(--turq);
+}
+
+.rm-stat-value {
+  margin-top: 12px;
+  font-family: var(--font-title);
+  font-size: 27px;
+  line-height: 1.15;
+  color: var(--white);
+}
+
+.rm-stat-value.is-small {
+  font-size: 15px;
+}
+
+.rm-bar {
+  margin-top: 22px;
+}
+
+/* ---- Senarai peringkat ---- */
+
+.rm-list {
+  display: grid;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rm-item {
+  display: block;
+}
+
+.rm-step {
+  display: grid;
+  grid-template-columns: 76px 1fr;
+  align-items: start;
+  gap: 22px;
+  padding: 22px;
+  color: inherit;
+  background-color: var(--panel);
+  border: 2px solid var(--edge);
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.13s ease, box-shadow 0.13s ease,
+    border-color 0.13s ease;
+}
+
+.rm-step:hover {
+  transform: translate(-4px, -4px);
+  border-color: var(--turq-edge);
+  box-shadow: 9px 9px 0 rgba(53, 224, 200, 0.16);
+  text-decoration: none;
+}
+
+.rm-num {
+  display: grid;
+  place-items: center;
+  padding: 14px 6px;
+  font-family: var(--font-title);
+  font-size: 26px;
+  color: var(--turq);
+  background-color: var(--turq-soft);
+  border: 2px solid var(--turq-edge);
+}
+
+.rm-step:hover .rm-num {
+  color: var(--ink);
+  background-color: var(--turq);
+  border-color: var(--turq);
+}
+
+.rm-body {
+  display: block;
+}
+
+.rm-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.rm-phase {
+  font-family: var(--font-pixel);
+  font-size: 8px;
+  line-height: 1.8;
+  letter-spacing: 1px;
+  color: var(--yellow);
+}
+
+.rm-title {
+  display: block;
+  margin-top: 12px;
+  font-family: var(--font-title);
+  font-size: clamp(19px, 2.6vw, 25px);
+  line-height: 1.2;
+  color: var(--white);
+}
+
+.rm-summary-text {
+  display: block;
+  max-width: 68ch;
+  margin-top: 10px;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.rm-status-note {
+  display: block;
+  margin-top: 10px;
+  font-size: 12.5px;
+  letter-spacing: 0.4px;
+  color: var(--turq);
+}
+
+.rm-open {
+  display: block;
+  margin-top: 16px;
+  font-family: var(--font-title);
+  font-size: 12.5px;
+  color: var(--turq);
+}
+
+/* ---- Langkah penghubung "UPDATE PORTFOLIO" ---- */
+
+.rm-update {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 0 0 0 37px;
+  padding: 14px 18px;
+  border-left: 2px dashed var(--yellow-edge);
+}
+
+.rm-update-mark {
+  font-size: 15px;
+  line-height: 1;
+  color: var(--yellow);
+}
+
+.rm-update-text {
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 11px;
+  letter-spacing: 1.1px;
+  color: var(--yellow);
+}
+
+/* ============================================================
+   22d. KEMAHIRAN SOKONGAN DI /skills
+   Sengaja lebih kecil dan lebih senyap daripada kad teras.
+   ============================================================ */
+
+.sup-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 18px;
+}
+
+.sup-card {
+  display: grid;
+  grid-template-columns: 46px 1fr;
+  align-items: start;
+  gap: 16px;
+  padding: 18px;
+  background-color: var(--panel);
+  border: 2px dashed var(--line);
+}
+
+.sup-icon {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  font-size: 20px;
+  background-color: var(--panel-2);
+  border: 2px solid var(--line);
+}
+
+.sup-name {
+  font-family: var(--font-title);
+  font-size: 14.5px;
+  letter-spacing: 0.5px;
+  color: var(--muted);
+}
+
+.sup-desc {
+  margin-top: 8px;
+  font-size: 13px;
+  line-height: 1.65;
+  color: var(--muted);
+}
+
+/* ============================================================
+   22e. KEADAAN KOSONG DI /certificates
+   ============================================================ */
+
+.empty-win {
+  max-width: 760px;
+}
+
+.empty-body {
+  text-align: center;
+  padding: 44px 26px;
+}
+
+.empty-mark {
+  font-size: 40px;
+  line-height: 1;
+  color: var(--turq);
+  opacity: 0.6;
+}
+
+.empty-title {
+  margin-top: 20px;
+  font-family: var(--font-title);
+  font-size: clamp(21px, 3.2vw, 30px);
+  letter-spacing: 1px;
+  color: var(--white);
+}
+
+.empty-text {
+  max-width: 52ch;
+  margin: 14px auto 0;
+  font-size: 14.5px;
+  line-height: 1.75;
+  color: var(--muted);
+}
+
+.empty-body .btn-row {
+  justify-content: center;
+  margin-top: 30px;
+}
+
+/* ============================================================
+   22f. RESPONSIF UNTUK BLOK BAHARU
+   ============================================================ */
+
+@media (max-width: 640px) {
+  .rm-step {
+    grid-template-columns: 56px 1fr;
+    gap: 15px;
+    padding: 18px;
+  }
+
+  .rm-num {
+    font-size: 19px;
+    padding: 10px 4px;
+  }
+
+  .rm-update {
+    margin-left: 27px;
+    padding: 12px 14px;
+  }
+
+  .rm-update-text {
+    font-size: 10px;
+    letter-spacing: 0.8px;
+  }
+
+  .rm-stat-value {
+    font-size: 22px;
+  }
+
+  .filter-btn {
+    flex: 1 1 auto;
+    justify-content: center;
+    padding: 10px 12px;
+    font-size: 10.5px;
+  }
+
+  .sup-card {
+    grid-template-columns: 1fr;
+  }
+
+  .empty-body {
+    padding: 30px 18px;
+  }
+}
+
+/* ============================================================
+   23. KESAN GLITCH PADA TAJUK HERO
+
+   Rupa yang dituju: satu perkataan putih dengan bayang sian di
+   kiri dan rose di kanan — macam cetakan yang tersasar sedikit.
+   Itu dipanggil "chromatic aberration".
+
+   Cara ia dibuat: CSS lukis DUA salinan teks di belakang teks
+   sebenar, satu sian satu rose, masing-masing dianjak sedikit.
+   Salinan itu ambil teks dari atribut data-text dalam page.tsx.
+
+   Sekali-sekala salinan itu terkoyak sekejap (animasi di bawah),
+   kemudian kembali diam. Sengaja jarang — kalau ia bergerak
+   tanpa henti, tajuk jadi susah dibaca.
+
+   Guna sifat "translate" berasingan, BUKAN transform, supaya ia
+   tak berlanggar dengan mana-mana kesan hover sedia ada.
+   ============================================================ */
+
+.hero-title.glitch {
+  position: relative;
+  display: inline-block;
+
+  /* Bayang rose lama digantikan sepenuhnya oleh kesan ini. */
+  text-shadow: none;
+}
+
+/* Teks sebenar. Ia duduk PALING ATAS supaya kekal jelas dibaca. */
+.hero-title.glitch .glitch-inner {
+  position: relative;
+  z-index: 2;
+}
+
+/* Dua salinan di belakang. content: attr(data-text) bermaksud
+   "ambil teks dari atribut data-text pada h1 itu". */
+.hero-title.glitch::before,
+.hero-title.glitch::after {
+  content: attr(data-text);
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1;
+  width: 100%;
+  white-space: nowrap;
+
+  /* Salinan ini hiasan sahaja — jangan boleh diklik atau ditanda. */
+  pointer-events: none;
+  user-select: none;
+}
+
+.hero-title.glitch::before {
+  color: var(--turq);
+  translate: -5px 0;
+  animation: glitch-cyan 5.4s steps(1, end) infinite;
+}
+
+.hero-title.glitch::after {
+  color: var(--pink);
+  translate: 5px 0;
+  animation: glitch-rose 6.7s steps(1, end) infinite;
+}
+
+/* Dua masa animasi berbeza (5.4s dan 6.7s) supaya kedua-dua
+   salinan tak pernah terkoyak serentak — nampak lebih rawak. */
+
+@keyframes glitch-cyan {
+  0%,
+  86%,
+  100% {
+    clip-path: inset(0 0 0 0);
+    translate: -5px 0;
+  }
+  87% {
+    clip-path: inset(8% 0 66% 0);
+    translate: -16px 0;
+  }
+  89% {
+    clip-path: inset(52% 0 24% 0);
+    translate: 9px 0;
+  }
+  91% {
+    clip-path: inset(74% 0 6% 0);
+    translate: -12px 0;
+  }
+  93% {
+    clip-path: inset(30% 0 48% 0);
+    translate: -2px 0;
+  }
+}
+
+@keyframes glitch-rose {
+  0%,
+  88%,
+  100% {
+    clip-path: inset(0 0 0 0);
+    translate: 5px 0;
+  }
+  89% {
+    clip-path: inset(62% 0 12% 0);
+    translate: 15px 0;
+  }
+  91% {
+    clip-path: inset(18% 0 58% 0);
+    translate: -8px 0;
+  }
+  94% {
+    clip-path: inset(42% 0 34% 0);
+    translate: 13px 0;
+  }
+}
+
+/* Skrin kecil: anjakan 5px terlalu besar bila tajuk mengecil. */
+@media (max-width: 640px) {
+  .hero-title.glitch::before {
+    translate: -3px 0;
+  }
+
+  .hero-title.glitch::after {
+    translate: 3px 0;
+  }
+}
+
+/* Kalau pengguna minta kurangkan gerakan, kesan warna KEKAL
+   (ia sebahagian daripada reka bentuk) tetapi koyakan berhenti. */
+@media (prefers-reduced-motion: reduce) {
+  .hero-title.glitch::before,
+  .hero-title.glitch::after {
     animation: none;
   }
 }

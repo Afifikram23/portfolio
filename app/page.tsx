@@ -1,6 +1,10 @@
 // ============================================================
 // HALAMAN UTAMA — "/"
 // Fail: app/page.tsx
+//
+// Fokus halaman ini satu sahaja: Cloud & DevOps. Web dan
+// pangkalan data TIDAK dipapar sebagai laluan kerjaya berasingan
+// di sini — ia disebut sebagai sokongan di /about dan /skills.
 // ============================================================
 
 import Link from "next/link";
@@ -8,41 +12,80 @@ import Link from "next/link";
 import CrtTyper from "./components/CrtTyper";
 import { site } from "./site";
 import { skills } from "./skills/skills";
-import { projects } from "./projects/projects";
+import { roadmapProjects } from "./projects/projects";
+
+// Tangga pendek dari Linux ke cloud. Versi penuh ada di /roadmap.
+const path = [
+  {
+    step: "01",
+    title: "Linux and the terminal",
+    text: "Learn the machine first: file systems, permissions, services, SSH and reading logs when something breaks.",
+    now: true,
+  },
+  {
+    step: "02",
+    title: "Containers",
+    text: "Package an application with Docker so it runs identically on a laptop and on a server.",
+    now: false,
+  },
+  {
+    step: "03",
+    title: "Pipelines",
+    text: "Automate build, test and deploy with GitHub Actions so shipping stops being a manual job.",
+    now: false,
+  },
+  {
+    step: "04",
+    title: "Cloud infrastructure",
+    text: "Move onto AWS and describe the whole environment as Terraform code instead of console clicks.",
+    now: false,
+  },
+];
 
 export default function HomePage() {
   // Empat kemahiran pertama sahaja untuk pratonton di halaman utama.
   const preview = skills.slice(0, 4);
 
-  // Cari projek yang sedang berjalan (kalau ada).
-  const active = projects.find((item) => item.status === "IN PROGRESS");
-  const done = projects.filter((item) => item.status === "DONE").length;
+  // Cari projek roadmap yang sedang berjalan (kalau ada).
+  const active = roadmapProjects.find((item) => item.status === "IN PROGRESS");
+  const done = roadmapProjects.filter((item) => item.status === "DONE").length;
 
   return (
     <>
       {/* ---------- HERO ---------- */}
       <section className="hero">
         <div className="hero-copy">
-          <p className="hero-kicker">CLOUD / DEVOPS IN TRAINING</p>
+          <p className="hero-kicker">{site.role}</p>
 
-          <h1 className="hero-title">
-            Hey, I&apos;m Afif<span className="dot">.</span>
+          {/* Kesan glitch: dua salinan teks dilukis oleh CSS
+              (::before sian, ::after rose) di belakang teks putih
+              ini. Salinan itu ambil teksnya dari data-text — jadi
+              KALAU AWAK TUKAR AYAT DI BAWAH, TUKAR data-text SEKALI.
+              Nak buang kesan ini? Buang perkataan "glitch" dan
+              atribut data-text sahaja. */}
+          <h1 className="hero-title glitch" data-text="Hey, I'm Afif.">
+            <span className="glitch-inner">
+              Hey, I&apos;m Afif<span className="dot">.</span>
+            </span>
           </h1>
 
           <p className="hero-lead">{site.intro}</p>
 
           <p className="hero-note">
-            Computer engineering student. I learn by building things that
-            actually run — servers, containers, pipelines — and I write down
-            every step here.
+            Computer engineering student. I started at the Linux terminal and I
+            am working my way up through containers, pipelines and cloud
+            infrastructure — one project at a time, all of it documented here.
           </p>
 
           <div className="btn-row">
-            <Link className="btn btn-primary" href="/projects">
+            <Link className="btn btn-primary" href="/roadmap">
               ▶ VIEW MY ROADMAP
             </Link>
             <Link className="btn btn-ghost" href="/projects">
               VIEW PROJECTS
+            </Link>
+            <Link className="btn btn-ghost" href="/contact">
+              CONTACT
             </Link>
           </div>
         </div>
@@ -110,14 +153,59 @@ export default function HomePage() {
         <span className="rail-item">AUTOMATE EVERYTHING</span>
       </div>
 
+      {/* ---------- PERJALANAN: LINUX KE CLOUD ---------- */}
+      <section className="section">
+        <div className="section-head">
+          <p className="eyebrow">FROM LINUX TO THE CLOUD</p>
+          <h2 className="section-title">HOW I AM LEARNING THIS</h2>
+          <p className="section-sub">
+            I am not collecting tutorials. Each step below is a real project
+            that has to run before I move to the next one.
+          </p>
+        </div>
+
+        <div className="win">
+          <div className="win-bar">
+            <span className="win-dots" aria-hidden="true">
+              <span className="win-dot" />
+              <span className="win-dot is-yellow" />
+              <span className="win-dot is-turq" />
+            </span>
+            <span className="win-title">PATH.LOG</span>
+          </div>
+
+          <div className="win-body">
+            <div className="timeline">
+              {path.map((item) => (
+                <article
+                  className={item.now ? "tl-item is-now" : "tl-item"}
+                  key={item.step}
+                >
+                  <h3 className="tl-title">
+                    {item.step} — {item.title}
+                  </h3>
+                  <p className="tl-text">{item.text}</p>
+                </article>
+              ))}
+            </div>
+
+            <div className="btn-row">
+              <Link className="btn btn-yellow" href="/roadmap">
+                SEE THE FULL ROADMAP →
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* ---------- PRATONTON KEMAHIRAN ---------- */}
       <section className="section">
         <div className="section-head">
           <p className="eyebrow">WHAT I WORK WITH</p>
           <h2 className="section-title">SKILLS</h2>
           <p className="section-sub">
-            The stack I am building, one layer at a time. Nothing here is
-            claimed as mastered — the status is always honest.
+            The Cloud and DevOps stack I am building, one layer at a time.
+            Nothing here is claimed as mastered — the status is always honest.
           </p>
         </div>
 
@@ -186,7 +274,7 @@ export default function HomePage() {
               <div className="now-item">
                 <p className="now-label">ROADMAP</p>
                 <p className="now-value">
-                  {done} / {projects.length} done
+                  {done} / {roadmapProjects.length} done
                 </p>
                 <p className="now-text">
                   Five projects that take me from a bare Linux box to a full
@@ -197,7 +285,7 @@ export default function HomePage() {
 
             <p className="note">
               This page is updated as I go. If a status looks out of date, the
-              project pages have the details.
+              roadmap has the details.
             </p>
           </div>
         </div>

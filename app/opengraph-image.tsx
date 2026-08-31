@@ -47,7 +47,7 @@ export default function OpengraphImage() {
             color: "#ffc857",
           }}
         >
-          CLOUD / DEVOPS IN TRAINING
+          {site.role.toUpperCase()}
         </div>
 
         <div

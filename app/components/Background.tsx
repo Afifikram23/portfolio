@@ -7,11 +7,12 @@
 //
 // Padanan halaman:
 //   /              -> hujan terminal (kanvas) + lantai perspektif di hero
+//   /roadmap       -> rangkaian nod (kanvas)
+//   /projects/*    -> rangkaian nod (kanvas)
+//   /certificates  -> skrin CRT
 //   /skills        -> aurora
 //   /about         -> aurora
 //   /contact       -> aurora
-//   /projects/*    -> rangkaian nod (kanvas)
-//   /certificates  -> skrin CRT
 //
 // Nak tukar padanan? Ubah fungsi fxForPath() sahaja.
 // ============================================================
@@ -31,7 +32,9 @@ function fxForPath(pathname: string): Fx {
   if (pathname === "/") {
     return "matrix";
   }
-  if (pathname.startsWith("/projects")) {
+  // Roadmap dan projek berkongsi kesan yang sama — kedua-duanya
+  // tentang benda yang saling bersambung.
+  if (pathname.startsWith("/projects") || pathname.startsWith("/roadmap")) {
     return "nodes";
   }
   if (pathname.startsWith("/certificates")) {

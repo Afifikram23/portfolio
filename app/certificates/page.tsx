@@ -2,8 +2,17 @@
 // HALAMAN CERTIFICATES — "/certificates"
 // Fail: app/certificates/page.tsx
 //
-// Selagi array `certificates` kosong, halaman ini papar kad
-// "COMING SOON" sahaja. Tiada sijil palsu dipaparkan.
+// Selagi array `certificates` dalam certificates.ts kosong,
+// halaman ini papar satu mesej "empty state" sahaja. Tiada nama
+// sijil, penerbit, tarikh, lencana atau pautan pengesahan direka.
+//
+// Bila Afif dapat sijil sebenar, tambah objek dalam
+// app/certificates/certificates.ts — halaman ini bertukar
+// sendiri kepada grid sijil. Tak perlu ubah fail ini.
+//
+// Bahagian "WORKING TOWARDS" di bawah ialah senarai SASARAN,
+// bukan pencapaian. Kalau Afif mahu halaman ini benar-benar
+// kosong, padam seksyen terakhir dalam fail ini.
 // ============================================================
 
 import type { Metadata } from "next";
@@ -14,7 +23,7 @@ import { certificates, targets } from "./certificates";
 export const metadata: Metadata = {
   title: "Certificates",
   description:
-    "Certifications Afif Ikram is working towards on the path to cloud and DevOps engineering.",
+    "Verified learning milestones for Afif Ikram on the path to cloud and DevOps engineering.",
 };
 
 export default function CertificatesPage() {
@@ -26,14 +35,12 @@ export default function CertificatesPage() {
         <p className="eyebrow">CREDENTIALS</p>
         <h1 className="section-title">CERTIFICATES</h1>
         <p className="section-sub">
-          Nothing earned yet. Rather than pad this page out, here is exactly
-          what I am working towards — and this page gets updated the moment one
-          of them is real.
+          Only verified, completed certifications appear on this page.
         </p>
       </header>
 
-      {/* ---------- SIJIL SEBENAR (jika ada) ---------- */}
       {hasCertificates ? (
+        /* ---------- SIJIL SEBENAR ---------- */
         <section className="section">
           <div className="section-head">
             <p className="eyebrow">EARNED</p>
@@ -43,17 +50,30 @@ export default function CertificatesPage() {
           <div className="cert-grid">
             {certificates.map((cert) => (
               <article className="cert-card is-real" key={cert.title}>
-                <p className="cert-seal" aria-hidden="true">★</p>
+                <p className="cert-seal" aria-hidden="true">
+                  ★
+                </p>
                 <h3 className="cert-title">{cert.title}</h3>
-                <p className="cert-issuer">{cert.issuer} · {cert.year}</p>
+                <p className="cert-issuer">
+                  {cert.issuer} · {cert.year}
+                </p>
                 <p className="cert-note">{cert.note}</p>
+
+                {cert.url ? (
+                  <p className="contact-link">
+                    <a href={cert.url} target="_blank" rel="noopener noreferrer">
+                      VERIFY ↗
+                    </a>
+                  </p>
+                ) : null}
               </article>
             ))}
           </div>
         </section>
       ) : (
+        /* ---------- KEADAAN KOSONG ---------- */
         <section className="section">
-          <div className="win">
+          <div className="win empty-win">
             <div className="win-bar">
               <span className="win-dots" aria-hidden="true">
                 <span className="win-dot" />
@@ -63,17 +83,24 @@ export default function CertificatesPage() {
               <span className="win-title">STATUS.TXT</span>
             </div>
 
-            <div className="win-body">
-              <h2 className="edu-school">NO CERTIFICATES YET</h2>
-              <p className="skill-desc">
-                I am early in this path and I have not sat for any certification
-                exams. When I do, they will appear here with the issuer, the
-                date and a verification link — nothing before then.
+            <div className="win-body empty-body">
+              <p className="empty-mark" aria-hidden="true">
+                ▚
+              </p>
+
+              <h2 className="empty-title">IN PROGRESS</h2>
+
+              <p className="empty-text">
+                Certificates are currently in progress. This page will be
+                updated as I complete verified learning milestones.
               </p>
 
               <div className="btn-row">
-                <Link className="btn btn-primary" href="/projects">
-                  SEE WHAT I HAVE BUILT INSTEAD →
+                <Link className="btn btn-primary" href="/roadmap">
+                  SEE WHAT I AM BUILDING INSTEAD →
+                </Link>
+                <Link className="btn btn-ghost" href="/skills">
+                  VIEW SKILLS
                 </Link>
               </div>
             </div>
@@ -81,35 +108,29 @@ export default function CertificatesPage() {
         </section>
       )}
 
-      {/* ---------- SASARAN ---------- */}
+      {/* ---------- SASARAN (bukan pencapaian) ---------- */}
       <section className="section">
         <div className="section-head">
           <p className="eyebrow">THE PLAN</p>
           <h2 className="section-title">WORKING TOWARDS</h2>
           <p className="section-sub">
-            These are targets, not achievements. Each card stays marked COMING
-            SOON until it is genuinely earned.
+            Targets only — none of these have been attempted or earned yet.
+            They are listed as plain text on purpose, so nothing on this page
+            can be mistaken for a credential.
           </p>
         </div>
 
-        <div className="cert-grid">
+        <div className="chip-list">
           {targets.map((target) => (
-            <article className="cert-card" key={target.title}>
-              <span className="cert-flag">COMING SOON</span>
-
-              <p className="cert-seal" aria-hidden="true">?</p>
-              <h3 className="cert-title">{target.title}</h3>
-              <p className="cert-issuer">{target.issuer}</p>
-              <p className="cert-note">
-                Not started. Will be updated here once earned.
-              </p>
-            </article>
+            <span className="tag" key={target.title}>
+              {target.title}
+            </span>
           ))}
         </div>
 
         <p className="note">
           Certificates matter, but I care more about being able to explain what
-          I built. The projects page is the honest version of my progress.
+          I built. The roadmap is the honest version of my progress.
         </p>
       </section>
     </>

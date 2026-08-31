@@ -34,6 +34,9 @@ const REVEAL = [
   ".legend",
   ".home-contact",
   ".detail-nav",
+  ".rm-step",
+  ".rm-update",
+  ".sup-card",
 ].join(", ");
 
 export default function Motion() {

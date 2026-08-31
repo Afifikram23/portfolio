@@ -1,6 +1,19 @@
 // ============================================================
 // LAYOUT AKAR — rangka yang dikongsi semua halaman
 // Fail: app/layout.tsx
+//
+// Navbar dan Footer diletak di sini sekali sahaja, jadi setiap
+// halaman baharu terus dapat kedua-duanya tanpa ulang kod.
+//
+// Background juga dipasang di sini. Ia pilih kesan sendiri ikut
+// halaman semasa — lihat app/components/Background.tsx.
+//
+// Motion pula menghidupkan kandungan: kad naik bila di-scroll,
+// bar kemahiran mengisi, dan pudar masuk bila tukar halaman.
+//
+// Blok metadata di bawah ialah apa yang Google dan WhatsApp baca.
+// Alamat tapak TIDAK ditulis di sini — ia datang dari site.url
+// dalam app/site.ts, supaya ia wujud di satu tempat sahaja.
 // ============================================================
 
 import type { Metadata } from "next";
@@ -11,67 +24,86 @@ import Background from "./components/Background";
 import Motion from "./components/Motion";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
+import { site } from "./site";
+
+// Ayat ini dipakai tiga kali di bawah (Google, Facebook/WhatsApp,
+// X) jadi ia ditulis sekali di sini. Kalau nak ubah ayat, ubah
+// di sini — ketiga-tiganya ikut.
+const description =
+  "Computer engineering student working towards cloud and DevOps engineering. Building from the Linux terminal up to containers, CI/CD pipelines and AWS infrastructure — every project documented.";
+
+const shortDescription =
+  "Cloud and DevOps in training. Linux, Docker, CI/CD, AWS and Terraform — learned by building, documented as I go.";
 
 export const metadata: Metadata = {
-  // Website sebenar
-  metadataBase: new URL("https://afiflabs.com"),
+  // Alamat asas. Semua pautan relatif di bawah (contoh "/")
+  // dikembangkan dari sini, dan gambar perkongsian juga.
+  metadataBase: new URL(site.url),
 
-  // Google / Browser title
+  // Tajuk dalam tab browser dan hasil carian Google.
+  // Halaman lain isi %s sendiri, contoh "Projects | AFIF LABS".
   title: {
-    default: "Afif Labs | Afif Ikram",
-    template: "%s | Afif Labs",
+    default: `${site.name} — ${site.owner}`,
+    template: `%s | ${site.name}`,
   },
 
-  // Google search description
-  description:
-    "Afif Ikram is a Computer Engineering student specializing in AI, Cloud Computing, Data Engineering, Software Development, and Embedded Systems.",
+  description,
 
-  // Google Search Console verification
-  verification: {
-  google: "n8u7ArM74SFfWqQ2_elVK8JtW4L7OGOEn_zLNxHjKcI",
-},
-
-  // Keywords related to personal brand
+  // Kata kunci yang padan dengan kandungan sebenar tapak ini.
+  // Tiada gunanya letak kata kunci untuk benda yang tak wujud
+  // pada halaman — Google bandingkan kedua-duanya.
   keywords: [
     "Afif Labs",
     "Afif Ikram",
-    "Afif Ikram Computer Engineer",
+    "Cloud Engineer",
+    "DevOps Engineer",
+    "Cloud and DevOps",
     "Computer Engineering",
-    "Artificial Intelligence",
-    "AI",
-    "Cloud Computing",
-    "Data Engineering",
-    "Machine Learning",
-    "Software Development",
-    "Embedded Systems",
+    "Linux",
+    "Docker",
+    "Containers",
+    "CI/CD",
+    "GitHub Actions",
+    "AWS",
+    "Terraform",
+    "Infrastructure as Code",
     "Portfolio",
   ],
 
-  // Canonical URL
+  authors: [{ name: site.owner, url: site.url }],
+  creator: site.owner,
+
+  // Pengesahan Google Search Console. Kod ini khusus untuk
+  // tapak Afif — jangan kongsi dan jangan tukar.
+  verification: {
+    google: "n8u7ArM74SFfWqQ2_elVK8JtW4L7OGOEn_zLNxHjKcI",
+  },
+
+  // Beritahu Google alamat rasmi tapak ini, supaya alamat
+  // .vercel.app lama tak bersaing dengan afiflabs.com.
   alternates: {
-    canonical: "https://afiflabs.com",
+    canonical: "/",
   },
 
-  // Social media preview
+  // Yang keluar bila pautan dikongsi di WhatsApp, LinkedIn,
+  // Facebook, Discord. Gambarnya datang dari opengraph-image.tsx.
   openGraph: {
-    title: "Afif Labs | Computer Engineer",
-    description:
-      "Computer Engineering portfolio of Afif Ikram — AI, Cloud Computing, Data Engineering, Software Development, and Embedded Systems.",
-    url: "https://afiflabs.com",
-    siteName: "Afif Labs",
-    locale: "en_US",
     type: "website",
+    locale: "en_US",
+    url: "/",
+    siteName: site.name,
+    title: `${site.name} — ${site.role}`,
+    description,
   },
 
-  // Twitter / X preview
+  // Yang keluar di X (Twitter).
   twitter: {
     card: "summary_large_image",
-    title: "Afif Labs | Computer Engineer",
-    description:
-      "Computer Engineering portfolio of Afif Ikram — AI, Cloud, Data, Software and Embedded Systems.",
+    title: `${site.name} — ${site.role}`,
+    description: shortDescription,
   },
 
-  // Allow search engines to index the website
+  // Benarkan enjin carian indeks tapak ini sepenuhnya.
   robots: {
     index: true,
     follow: true,
@@ -83,20 +115,9 @@ export const metadata: Metadata = {
       "max-video-preview": -1,
     },
   },
-
-  // Author information
-  authors: [
-    {
-      name: "Afif Ikram",
-    },
-  ],
 };
 
-export default function RootLayout({
-  children,
-}: {
-  children: ReactNode;
-}) {
+export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en">
       <body>
