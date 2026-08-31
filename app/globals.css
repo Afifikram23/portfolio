@@ -2747,9 +2747,10 @@ html {
    ini, awak buang seksyen ini sahaja — tak perlu edit gambar
    atau ganti fail.
 
-   Dua fail gambar yang diperlukan:
-     public/afif-home.jpg   — potongan rapat, kepala dan bahu
-     public/afif-about.jpg  — separuh badan
+   Tiga fail gambar yang diperlukan:
+     public/afif-card-1.jpg  — kad kiri atas (tangan pada tali leher)
+     public/afif-card-2.jpg  — kad kanan bawah (tangan bersilang)
+     public/afif-about.jpg   — separuh badan (halaman about)
    ============================================================ */
 
 /* ------------------------------------------------------------
@@ -2809,20 +2810,50 @@ html {
 }
 
 /* ------------------------------------------------------------
-   24.2 Kad ID di halaman utama
+   24.2 Dua kad ID di halaman utama
 
-   Kad ini duduk di BUCU KIRI ATAS kawasan ilustrasi. Sebabnya
-   bucu kanan bawah sudah diambil oleh .res-badge ("BEST RUN ON
-   LINUX") — kalau dua-dua di tempat sama, ia bertindih.
+   Kad 1 menyandar pada bucu KIRI ATAS monitor.
+   Kad 2 menyandar pada bahagian KANAN monitor, lebih rendah
+   sedikit — sengaja tidak sebaris dengan kad 1, supaya ia nampak
+   macam dua kad yang dilekatkan pada masa berbeza dan bukan satu
+   pasangan yang disusun rapi.
+
+   .id-stack ialah bekas lutsinar yang menutup tepat seluruh
+   .crt-wrap — iaitu monitor, kaki, tower dan papan kekunci.
+   Sebab ia sepadan dengan komputer itu, nombor "left" dan "right"
+   di bawah bermakna "jarak dari tepi komputer", bukan "jarak dari
+   tepi halaman". Itu yang buat kad kekal melekat pada komputer
+   walaupun skrin pengguna lebar.
+
+   Nilai negatif (-46px) bermaksud kad terjuih KELUAR sedikit
+   melepasi tepi komputer, jadi ia nampak macam ditampal atas
+   monitor dan bukan diletak sebelahnya.
+
+   pointer-events: none pada bekas itu PENTING. Tanpa ia, satu
+   lapisan tak nampak akan menutup seluruh komputer dan menahan
+   klik. Kad-kad di dalamnya hidupkan semula pointer-events
+   supaya hover pada kad tetap berfungsi.
    ------------------------------------------------------------ */
+
+.id-stack {
+  position: absolute;
+  inset: 0;
+  z-index: 3; /* .crt = 0, .res-badge = 2, kad paling depan */
+  pointer-events: none;
+}
 
 .id-badge {
   position: absolute;
-  top: 4px;
-  left: 0;
-  z-index: 3; /* .crt-wrap = 1, .res-badge = 2, kad ini paling depan */
+  /* -90px bukan nombor cantik, ia nombor yang dikira: tepi kanan
+     kad berhenti tepat sebelum baris teks dalam skrin CRT bermula.
+     Kalau awak kecilkan nombor ini, kad akan mula memotong huruf
+     pertama setiap baris terminal. */
+  top: -30px;
+  left: -90px;
+  z-index: 2;
+  pointer-events: auto;
 
-  width: 156px;
+  width: 124px;
   margin: 0;
   padding: 10px 10px 12px;
 
@@ -2834,16 +2865,57 @@ html {
      Sebabnya animasi masuk skrin di seksyen 21 pakai "translate".
      Dua sifat berasingan boleh hidup serentak; kalau dua-dua
      ditulis dalam "transform", yang kedua padam yang pertama. */
-  rotate: -4deg;
+  rotate: -5deg;
 
   transition: rotate 0.2s ease, box-shadow 0.2s ease,
     border-color 0.2s ease;
 }
 
+/* Kad kedua: bertentangan sepenuhnya dengan kad pertama — tepi
+   kanan, lebih rendah, dan senget arah bertentangan.
+
+   "left: auto" itu WAJIB. Kad ini mewarisi "left: -46px" daripada
+   .id-badge di atas; kalau left tak dibatalkan, left dan right
+   akan bergaduh dan browser akan abaikan right.
+
+   top: 66px pula bukan nombor rawak. Lencana "BEST RUN ON LINUX"
+   duduk di bucu kanan bawah komputer. Kalau kad ini turun jauh
+   lebih rendah daripada ini, dua-dua akan bertindih. */
+.id-badge.is-back {
+  top: 70px;
+  left: auto;
+  right: -70px;
+  z-index: 1;
+
+  rotate: 7deg;
+  border-color: var(--line);
+  box-shadow: 7px 7px 0 rgba(255, 92, 138, 0.14);
+}
+
 .id-badge:hover {
-  rotate: -1deg;
+  rotate: -2deg;
   border-color: var(--turq);
   box-shadow: 9px 9px 0 rgba(53, 224, 200, 0.26);
+}
+
+/* Bila kad belakang dihover, ia naik ke depan supaya boleh
+   ditengok penuh. Tanpa baris z-index ini ia akan terus tersorok. */
+.id-badge.is-back:hover {
+  z-index: 3;
+  rotate: 4deg;
+  border-color: var(--pink);
+  box-shadow: 9px 9px 0 rgba(255, 92, 138, 0.24);
+}
+
+/* Kad belakang tiada nama, jadi garis putus-putus di atas
+   serialnya tak perlu — ia akan nampak macam tajuk yang hilang. */
+.id-badge.is-back .id-serial {
+  padding-top: 0;
+  border-top: 0;
+  font-family: var(--font-pixel);
+  font-size: 6px;
+  letter-spacing: 0.08em;
+  color: var(--pink);
 }
 
 /* Lubang penyangkut pas, macam kad akses sebenar. */
@@ -2946,12 +3018,29 @@ html {
    ------------------------------------------------------------ */
 
 @media (max-width: 640px) {
+  /* Pada telefon komputer itu mengecil sampai hampir selebar
+     skrin telefon, jadi dua kad di kiri dan kanan boleh menelan
+     skrin CRT di tengah. Sebab itu kad dikecilkan, dan kad kedua
+     diturunkan lebih jauh supaya ia melepasi kawasan teks dan
+     duduk atas kaki monitor.
+
+     Nilai keluar dikecilkan kepada -12px sahaja (bukan -84px)
+     kerana --site-pad pada telefon cuma 16px. Kalau lebih, kad
+     akan terkeluar dari halaman dan telefon akan dapat bar
+     skrol mengufuk. */
   .id-badge {
-    top: -6px;
-    left: -4px;
-    width: 118px;
-    padding: 8px 8px 10px;
+    top: -12px;
+    left: -12px;
+    width: 80px;
+    padding: 7px 7px 9px;
     box-shadow: 5px 5px 0 rgba(53, 224, 200, 0.16);
+  }
+
+  .id-badge.is-back {
+    top: 128px;
+    left: auto;
+    right: -12px;
+    box-shadow: 5px 5px 0 rgba(255, 92, 138, 0.14);
   }
 
   .id-name {
@@ -2980,6 +3069,10 @@ html {
   }
 
   .id-badge:hover {
-    rotate: -4deg;
+    rotate: -5deg;
+  }
+
+  .id-badge.is-back:hover {
+    rotate: 7deg;
   }
 }

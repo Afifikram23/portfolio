@@ -95,33 +95,84 @@ export default function HomePage() {
         <div className="hero-art">
           <div className="starburst" aria-hidden="true" />
 
-          {/* ---------- KAD ID ----------
-              Gambar Afif, dilayan macam pas keselamatan.
-              Failnya: public/afif-home.jpg
+          {/* ---------- DUA KAD ID ----------
+              Dua keping gambar Afif, dilayan macam dua pas
+              keselamatan yang dilekatkan pada monitor.
+
+              Kad pertama menyandar pada bucu KIRI ATAS monitor.
+              Kad kedua pada tepi KANAN dan lebih rendah sedikit —
+              sengaja tidak sebaris, dan senget arah bertentangan,
+              supaya ia nampak macam dua kad berasingan dan bukan
+              satu kad yang tersalah cetak dua kali.
+
+              Failnya:
+                public/afif-card-1.jpg  — kad kiri, tangan betulkan tali leher
+                public/afif-card-2.jpg  — kad kanan, tangan bersilang
+
+              NAMA FAIL SENGAJA BAHARU. Nama lama (afif-home.jpg)
+              tersangkut dalam cache pengoptimum gambar Next.js dan
+              terus memaparkan versi lama walaupun failnya sudah
+              ditukar. Nama baharu = alamat baharu = tiada cache.
+
+              Kedudukan kedua-duanya ditetapkan dalam globals.css
+              seksyen 24.2, bukan di sini.
+
               Warna duotone dibuat sepenuhnya oleh CSS, jadi awak
               boleh tukar gambar bila-bila tanpa edit gambar dulu. */}
-          <figure className="id-badge">
-            <span className="id-punch" aria-hidden="true" />
+          <div className="crt-wrap">
+            {/* .id-stack duduk DALAM .crt-wrap, bukan di luar.
+                Sebabnya lebar kawasan ilustrasi berubah-ubah ikut
+                saiz skrin, tetapi monitor sentiasa 360px. Jadi
+                kalau kad diukur dari tepi monitor, jarak antara
+                kad dan monitor kekal sama pada semua skrin. Kalau
+                diukur dari tepi kawasan, kad akan terapung jauh
+                pada skrin besar. */}
+            <div className="id-stack">
+              <figure className="id-badge">
+                <span className="id-punch" aria-hidden="true" />
 
-            <div className="id-photo">
-              <Image
-                className="id-img"
-                src="/afif-home.jpg"
-                alt="Afif Ikram"
-                width={420}
-                height={520}
-                priority
-              />
+                <div className="id-photo">
+                  <Image
+                    className="id-img"
+                    src="/afif-card-1.jpg"
+                    alt="Afif Ikram"
+                    width={420}
+                    height={520}
+                    priority
+                  />
+                </div>
+
+                {/* Nama sahaja. Peranan dan tahun sengaja dibuang —
+                    kedua-duanya sudah ada dalam teks hero di sebelah,
+                    dan mengulanginya di sini buat kad nampak sesak. */}
+                <figcaption className="id-meta">
+                  <span className="id-name">AFIF IKRAM</span>
+                </figcaption>
+              </figure>
+
+              {/* Kad kedua tiada nama — nama yang sama dua kali
+                  nampak macam silap. Ia cuma satu lagi bingkai
+                  daripada sesi gambar yang sama, jadi labelnya
+                  nombor bingkai. */}
+              <figure className="id-badge is-back">
+                <span className="id-punch" aria-hidden="true" />
+
+                <div className="id-photo">
+                  <Image
+                    className="id-img"
+                    src="/afif-card-2.jpg"
+                    alt=""
+                    width={420}
+                    height={520}
+                  />
+                </div>
+
+                <figcaption className="id-meta">
+                  <span className="id-serial">FRAME 02</span>
+                </figcaption>
+              </figure>
             </div>
 
-            <figcaption className="id-meta">
-              <span className="id-name">AFIF IKRAM</span>
-              <span className="id-role">CLOUD / DEVOPS</span>
-              <span className="id-serial">UTeM · 2028</span>
-            </figcaption>
-          </figure>
-
-          <div className="crt-wrap">
             <div className="crt" aria-hidden="true">
               <div className="crt-screen">
                 <div className="crt-lines" />
