@@ -8,6 +8,7 @@
 
 import type { Metadata } from "next";
 import Link from "next/link";
+import Image from "next/image";
 
 import { site } from "../site";
 
@@ -110,50 +111,81 @@ export default function AboutPage() {
           </div>
         </div>
 
-        {/* ---------- KANAN: pendidikan ---------- */}
-        <aside className="win">
-          <div className="win-bar">
-            <span className="win-dots" aria-hidden="true">
-              <span className="win-dot" />
-              <span className="win-dot is-yellow" />
-              <span className="win-dot is-turq" />
-            </span>
-            <span className="win-title">EDUCATION</span>
-          </div>
-
-          <div className="win-body">
-            <h2 className="edu-school">
-              Universiti Teknikal Malaysia Melaka (UTeM)
-            </h2>
-            <p className="edu-degree">
-              Bachelor of Computer Engineering — Faculty of Electronics and
-              Computer Engineering
-            </p>
-
-            <div className="edu-meta">
-              <p>
-                <strong>Location:</strong> Melaka, Malaysia
-              </p>
-              <p>
-                <strong>Expected graduation:</strong> 2028
-              </p>
-              <p>
-                <strong>Current CGPA:</strong> 3.45 / 4.00
-              </p>
+        {/* ---------- KANAN: gambar + pendidikan ---------- */}
+        <div className="about-side">
+          {/* Gambar dilayan macam fail yang dibuka dalam tetingkap.
+              Failnya: public/afif-about.jpg */}
+          <figure className="win photo-win">
+            <div className="win-bar">
+              <span className="win-dots" aria-hidden="true">
+                <span className="win-dot" />
+                <span className="win-dot is-yellow" />
+                <span className="win-dot is-turq" />
+              </span>
+              <span className="win-title">AFIF.JPG</span>
             </div>
 
-            <p className="foot-label" style={{ marginTop: "20px" }}>
-              RELATED COURSEWORK
-            </p>
-            <div className="chip-list">
-              {courses.map((course) => (
-                <span className="tag" key={course}>
-                  {course}
-                </span>
-              ))}
+            <div className="photo-body">
+              <div className="id-photo is-large">
+                <Image
+                  className="id-img"
+                  src="/afif-about.jpg"
+                  alt="Afif Ikram"
+                  width={800}
+                  height={1000}
+                />
+              </div>
+
+              <figcaption className="photo-cap">
+                Melaka, Malaysia — currently living in the terminal.
+              </figcaption>
             </div>
-          </div>
-        </aside>
+          </figure>
+
+          <aside className="win">
+            <div className="win-bar">
+              <span className="win-dots" aria-hidden="true">
+                <span className="win-dot" />
+                <span className="win-dot is-yellow" />
+                <span className="win-dot is-turq" />
+              </span>
+              <span className="win-title">EDUCATION</span>
+            </div>
+
+            <div className="win-body">
+              <h2 className="edu-school">
+                Universiti Teknikal Malaysia Melaka (UTeM)
+              </h2>
+              <p className="edu-degree">
+                Bachelor of Computer Engineering — Faculty of Electronics and
+                Computer Engineering
+              </p>
+
+              <div className="edu-meta">
+                <p>
+                  <strong>Location:</strong> Melaka, Malaysia
+                </p>
+                <p>
+                  <strong>Expected graduation:</strong> 2028
+                </p>
+                <p>
+                  <strong>Current CGPA:</strong> 3.45 / 4.00
+                </p>
+              </div>
+
+              <p className="foot-label" style={{ marginTop: "20px" }}>
+                RELATED COURSEWORK
+              </p>
+              <div className="chip-list">
+                {courses.map((course) => (
+                  <span className="tag" key={course}>
+                    {course}
+                  </span>
+                ))}
+              </div>
+            </div>
+          </aside>
+        </div>
       </div>
 
       {/* ---------- PERJALANAN BELAJAR ---------- */}

@@ -8,6 +8,7 @@
 // ============================================================
 
 import Link from "next/link";
+import Image from "next/image";
 
 import CrtTyper from "./components/CrtTyper";
 import { site } from "./site";
@@ -93,6 +94,32 @@ export default function HomePage() {
         {/* ---------- ILUSTRASI CRT (semuanya CSS) ---------- */}
         <div className="hero-art">
           <div className="starburst" aria-hidden="true" />
+
+          {/* ---------- KAD ID ----------
+              Gambar Afif, dilayan macam pas keselamatan.
+              Failnya: public/afif-home.jpg
+              Warna duotone dibuat sepenuhnya oleh CSS, jadi awak
+              boleh tukar gambar bila-bila tanpa edit gambar dulu. */}
+          <figure className="id-badge">
+            <span className="id-punch" aria-hidden="true" />
+
+            <div className="id-photo">
+              <Image
+                className="id-img"
+                src="/afif-home.jpg"
+                alt="Afif Ikram"
+                width={420}
+                height={520}
+                priority
+              />
+            </div>
+
+            <figcaption className="id-meta">
+              <span className="id-name">AFIF IKRAM</span>
+              <span className="id-role">CLOUD / DEVOPS</span>
+              <span className="id-serial">UTeM · 2028</span>
+            </figcaption>
+          </figure>
 
           <div className="crt-wrap">
             <div className="crt" aria-hidden="true">

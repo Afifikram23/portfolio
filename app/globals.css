@@ -32,6 +32,7 @@
    21. Kemasan & animasi kandungan
    22. Roadmap, penapis kategori & kemahiran sokongan
    23. Kesan glitch pada tajuk hero
+   24. Gambar: kad ID (home) & tetingkap foto (about)
    ============================================================ */
 
 @import url("https://fonts.googleapis.com/css2?family=Bungee&family=Press+Start+2P&family=Space+Mono:wght@400;700&display=swap");
@@ -2727,5 +2728,258 @@ html {
   .hero-title.glitch::before,
   .hero-title.glitch::after {
     animation: none;
+  }
+}
+
+/* ============================================================
+   24. GAMBAR: KAD ID (HOME) & TETINGKAP FOTO (ABOUT)
+
+   Dua tempat, satu rawatan gambar yang sama.
+
+   Rawatan itu dipanggil "duotone": gambar asal ditukar kepada
+   hitam putih dahulu, kemudian satu lapisan warna sian-ke-rose
+   dicampur di atasnya. Hasilnya gambar itu nampak macam ia
+   dicetak oleh mesin yang sama dengan seluruh tapak ini, bukan
+   macam gambar pasport yang ditampal masuk.
+
+   PENTING: semuanya dibuat oleh CSS. Fail gambar awak kekal
+   berwarna biasa. Jadi kalau satu hari awak tak suka duotone
+   ini, awak buang seksyen ini sahaja — tak perlu edit gambar
+   atau ganti fail.
+
+   Dua fail gambar yang diperlukan:
+     public/afif-home.jpg   — potongan rapat, kepala dan bahu
+     public/afif-about.jpg  — separuh badan
+   ============================================================ */
+
+/* ------------------------------------------------------------
+   24.1 Bekas gambar + kesan duotone (dikongsi dua-dua tempat)
+   ------------------------------------------------------------ */
+
+.id-photo {
+  position: relative;
+  overflow: hidden;
+
+  /* isolation: isolate mengurung mix-blend-mode di bawah supaya
+     ia mewarnai gambar SAHAJA. Tanpa baris ini, warna itu akan
+     terlepas dan mewarnai apa-apa yang ada di belakang gambar. */
+  isolation: isolate;
+
+  background: var(--bg-deep);
+  border: 2px solid var(--edge);
+  line-height: 0; /* buang jurang kecil di bawah gambar */
+}
+
+.id-img {
+  display: block;
+  width: 100%;
+  height: auto;
+
+  /* Langkah 1: buang warna asal, naikkan kontras sedikit supaya
+     duotone nanti nampak tegas dan bukan kelabu lembik. */
+  filter: grayscale(1) contrast(1.16) brightness(0.96);
+}
+
+/* Langkah 2: lapisan warna sian → rose dicampur atas gambar. */
+.id-photo::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(150deg, var(--turq) 0%, #1d2b6b 52%, var(--pink) 100%);
+  mix-blend-mode: color;
+  opacity: 0.82;
+}
+
+/* Langkah 3: garis imbasan halus, sama macam skrin CRT. */
+.id-photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(4, 5, 7, 0.34) 0px,
+    rgba(4, 5, 7, 0.34) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+}
+
+/* ------------------------------------------------------------
+   24.2 Kad ID di halaman utama
+
+   Kad ini duduk di BUCU KIRI ATAS kawasan ilustrasi. Sebabnya
+   bucu kanan bawah sudah diambil oleh .res-badge ("BEST RUN ON
+   LINUX") — kalau dua-dua di tempat sama, ia bertindih.
+   ------------------------------------------------------------ */
+
+.id-badge {
+  position: absolute;
+  top: 4px;
+  left: 0;
+  z-index: 3; /* .crt-wrap = 1, .res-badge = 2, kad ini paling depan */
+
+  width: 156px;
+  margin: 0;
+  padding: 10px 10px 12px;
+
+  background: var(--panel);
+  border: 2px solid var(--turq-edge);
+  box-shadow: 7px 7px 0 rgba(53, 224, 200, 0.16);
+
+  /* Guna sifat "rotate" berasingan, BUKAN transform: rotate().
+     Sebabnya animasi masuk skrin di seksyen 21 pakai "translate".
+     Dua sifat berasingan boleh hidup serentak; kalau dua-dua
+     ditulis dalam "transform", yang kedua padam yang pertama. */
+  rotate: -4deg;
+
+  transition: rotate 0.2s ease, box-shadow 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.id-badge:hover {
+  rotate: -1deg;
+  border-color: var(--turq);
+  box-shadow: 9px 9px 0 rgba(53, 224, 200, 0.26);
+}
+
+/* Lubang penyangkut pas, macam kad akses sebenar. */
+.id-punch {
+  position: absolute;
+  top: 6px;
+  left: 50%;
+  translate: -50% 0;
+
+  width: 34px;
+  height: 7px;
+  border: 2px solid var(--edge);
+  border-radius: 4px;
+  background: var(--bg-deep);
+}
+
+.id-badge .id-photo {
+  margin-top: 12px;
+}
+
+/* Butiran di bawah gambar. */
+.id-meta {
+  display: block;
+  margin-top: 9px;
+  text-align: center;
+}
+
+.id-name {
+  display: block;
+  font-family: var(--font-title);
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  color: var(--white);
+}
+
+.id-role {
+  display: block;
+  margin-top: 5px;
+  font-family: var(--font-pixel);
+  font-size: 6px;
+  line-height: 1.6;
+  letter-spacing: 0.06em;
+  color: var(--turq);
+}
+
+.id-serial {
+  display: block;
+  margin-top: 6px;
+  padding-top: 6px;
+  border-top: 1px dashed var(--line);
+
+  font-family: var(--font-body);
+  font-size: 10px;
+  color: var(--muted);
+}
+
+/* ------------------------------------------------------------
+   24.3 Tetingkap foto di halaman about
+
+   Di sini gambar dilayan macam satu fail yang sedang dibuka
+   dalam tetingkap — sama gaya dengan ABOUT.TXT dan EDUCATION
+   yang mengapitnya.
+   ------------------------------------------------------------ */
+
+/* Lajur kanan halaman about kini ada DUA tetingkap bertindan,
+   jadi ia perlu satu bekas dengan jarak antara keduanya. */
+.about-side {
+  display: grid;
+  gap: 24px;
+  align-content: start;
+}
+
+.photo-win {
+  margin: 0;
+}
+
+.photo-body {
+  padding: 14px;
+}
+
+/* Gambar besar tak perlu bingkai setebal kad ID. */
+.id-photo.is-large {
+  border-color: var(--line);
+}
+
+.photo-cap {
+  margin-top: 12px;
+  font-family: var(--font-body);
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+/* ------------------------------------------------------------
+   24.4 Telefon
+
+   Pada skrin kecil, ilustrasi CRT mengecil dan kad ID mula
+   melanggar monitor. Jadi kad itu dikecilkan sekali dan
+   ditarik masuk sedikit.
+   ------------------------------------------------------------ */
+
+@media (max-width: 640px) {
+  .id-badge {
+    top: -6px;
+    left: -4px;
+    width: 118px;
+    padding: 8px 8px 10px;
+    box-shadow: 5px 5px 0 rgba(53, 224, 200, 0.16);
+  }
+
+  .id-name {
+    font-size: 10px;
+  }
+
+  .id-role {
+    font-size: 5px;
+  }
+
+  .id-serial {
+    font-size: 9px;
+  }
+
+  .about-side {
+    gap: 18px;
+  }
+}
+
+/* Hormati tetapan pengguna yang matikan animasi. Kad ID kekal
+   senget — itu reka bentuk, bukan animasi. Cuma gerakan hover
+   yang dimatikan. */
+@media (prefers-reduced-motion: reduce) {
+  .id-badge {
+    transition: none;
+  }
+
+  .id-badge:hover {
+    rotate: -4deg;
   }
 }

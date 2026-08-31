@@ -37,6 +37,7 @@ const REVEAL = [
   ".rm-step",
   ".rm-update",
   ".sup-card",
+  ".id-badge",
 ].join(", ");
 
 export default function Motion() {
